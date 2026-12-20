@@ -34,7 +34,7 @@ class Settings:
         embedding_base_url = _get("EMBEDDING_BASE_URL")
         embedding_model = _get("EMBEDDING_MODEL")
         embedding_dim = int(_get("EMBEDDING_DIM", "1024"))
-        milvus_url = _get("MILVUS_URL")
+        milvus_url = _get("MILVUS_URI")
         milvus_token = _get("MILVUS_TOKEN")
         return cls(
             llm_api_key=llm_key,

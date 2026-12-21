@@ -1,6 +1,5 @@
 from langchain_core.messages import SystemMessage, HumanMessage, \
     ToolMessage  # 导入消息类型：SystemMessage 是系统提示，HumanMessage 是用户提问
-from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import MessagesState, StateGraph, START  # 导入消息状态、状态图构建器和起始节点常量
 from langgraph.prebuilt import ToolNode, tools_condition  # 导入工具节点和判断是否调用工具的条件函数
 
@@ -23,17 +22,19 @@ def agent_node(state: MessagesState):  # 定义 Agent 节点函数，参数 stat
     prompt = [SystemMessage(SYSTEM)] + _trim(state['messages'])
     return {"messages": [llm_with_tools.invoke(prompt)]}
 
-
-builder = StateGraph(MessagesState)  # 创建状态图，使用 MessagesState 作为状态结构
-builder.add_node("agent", agent_node)  # 添加名为 agent 的节点，执行 agent_node 函数
-builder.add_node("tools", ToolNode(tools))  # 添加名为 tools 的节点，自动执行模型请求的工具
-builder.add_edge(START, "agent")  # 添加从起点 START 到 agent 的边，表示流程从 agent 开始
-builder.add_conditional_edges("agent", tools_condition)  # 添加条件边：有工具调用则去 tools，否则结束
-builder.add_edge("tools", "agent")  # 添加从 tools 回到 agent 的边，工具执行完再让模型继续判断
-graph = builder.compile(checkpointer=InMemorySaver())  # 编译状态图，生成可运行的 graph 对象
+def build_graph(checkpointer=None):
+    builder = StateGraph(MessagesState)  # 创建状态图，使用 MessagesState 作为状态结构
+    builder.add_node("agent", agent_node)  # 添加名为 agent 的节点，执行 agent_node 函数
+    builder.add_node("tools", ToolNode(tools))  # 添加名为 tools 的节点，自动执行模型请求的工具
+    builder.add_edge(START, "agent")  # 添加从起点 START 到 agent 的边，表示流程从 agent 开始
+    builder.add_conditional_edges("agent", tools_condition)  # 添加条件边：有工具调用则去 tools，否则结束
+    builder.add_edge("tools", "agent")  # 添加从 tools 回到 agent 的边，工具执行完再让模型继续判断
+    graph = builder.compile(checkpointer=checkpointer)  # 编译状态图，生成可运行的 graph 对象
+    return graph
 
 
 def run_agent(question: str, thread_id: str = "default") -> str:  # 定义运行函数，输入用户问题，返回最终回答
+    graph = build_graph()
     result = graph.invoke(  # 调用图执行并获取结果
         {"messages": [HumanMessage(question)]},  # 构造初始消息：系统提示词加上用户问题
         config={

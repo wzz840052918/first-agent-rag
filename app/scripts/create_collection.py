@@ -1,26 +1,6 @@
-import os
-from dotenv import load_dotenv
-from pymilvus import MilvusClient, DataType
-
-# 加载环境数据
-load_dotenv(override=True)
-
-# 初始化Milvus客户端
-MILVUS_URL = os.getenv("MILVUS_URI")
-MILVUS_TOKEN = os.getenv("MILVUS_TOKEN")
-if not MILVUS_URL:
-    raise RuntimeError("未读取到 MILVUS_URI，请检查项目根目录的 .env 文件")
-
-client = MilvusClient(
-    uri=MILVUS_URL,
-    token=MILVUS_TOKEN or None,
-)
-
-# 创建数据库
-db_name = "knowledge_base"
-if db_name not in client.list_databases():
-    client.create_database(db_name)
-client.use_database(db_name)
+from pymilvus import DataType
+from app.core.milvus_client import get_milvus_client
+client = get_milvus_client()
 
 pass
 # 创建集合

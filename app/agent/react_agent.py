@@ -3,7 +3,7 @@ import re
 
 from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 from langchain_core.tools import tool
-from pymilvus import MilvusClient
+from app.core.milvus_client import get_milvus_client
 
 from app.core.models import get_llm, get_embeddings
 
@@ -16,8 +16,7 @@ def knowledge_search(query: str) -> str:
     知识库检索工具
     """
     question_vector = get_embeddings().embed_query(query)
-    client = MilvusClient(uri=os.getenv("MILVUS_URI"))
-    client.use_database("knowledge_base")
+    client = get_milvus_client()
     hits = client.search(
         collection_name=collection_name,
         data=[question_vector],

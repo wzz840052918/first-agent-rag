@@ -6,10 +6,8 @@
 from __future__ import annotations
 
 import argparse
-import os
 
 from dotenv import load_dotenv
-from pymilvus import MilvusClient
 
 from app.core.models import get_embeddings, get_llm
 
@@ -33,8 +31,8 @@ PROMPT_TEMPLATE = """
 def search(question: str, top_k: int = 4) -> list[dict]:
     """把问题向量化，再Milvus中取最近的top_k个"""
     question_vector = get_embeddings().embed_query(question)
-    client = MilvusClient(uri=os.getenv("MILVUS_URI"))
-    client.use_database("knowledge_base")
+    from app.core.milvus_client import get_milvus_client
+    client = get_milvus_client()
     # milvus查询
     results = client.search(
         collection_name=Collection_name,

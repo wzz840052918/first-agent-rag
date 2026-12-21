@@ -1,13 +1,9 @@
-import os
 import re
 import sys
 from pathlib import Path
-from dotenv import load_dotenv
-from pymilvus import MilvusClient
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from app.core.models import get_embeddings
 
-load_dotenv(override=True)
 collection_name = "knowledge_base"
 MAX_CHUNK = 500
 
@@ -45,10 +41,8 @@ def main():
     vectors = get_embeddings().embed_documents(chunks)
     print(f"向量化完成: {len(vectors)} 条, 维度 {len(vectors[0])}")
 
-    client = MilvusClient(
-        uri=os.getenv("MILVUS_URI"),
-    )
-    client.use_database("knowledge_base")
+    from app.core.milvus_client import get_milvus_client
+    client = get_milvus_client()
     # 幂等性
     client.delete(
         collection_name=collection_name,

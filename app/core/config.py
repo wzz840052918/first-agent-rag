@@ -24,6 +24,7 @@ class Settings:
     embedding_dim: int
     milvus_url: str
     milvus_token: str
+    milvus_db: str
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -36,6 +37,7 @@ class Settings:
         embedding_dim = int(_get("EMBEDDING_DIM", "1024"))
         milvus_url = _get("MILVUS_URI")
         milvus_token = _get("MILVUS_TOKEN")
+        milvus_db = _get("MILVUS_DB", "milvus_db")
         return cls(
             llm_api_key=llm_key,
             llm_base_url=llm_base_url,
@@ -45,7 +47,8 @@ class Settings:
             embedding_model=embedding_model,
             embedding_dim=embedding_dim,
             milvus_url=milvus_url,
-            milvus_token=milvus_token
+            milvus_token=milvus_token,
+            milvus_db=milvus_db
         )
 
     def missing(self):

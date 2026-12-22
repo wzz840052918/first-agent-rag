@@ -9,7 +9,8 @@ langgraph-checkpoint-sqlite==3.2.0
 
 # 向量库
 pymilvus==3.0.5
-
+jieba==0.42.1
+rank-bm25==0.2.2
 # 后端服务
 fastapi==0.168.3
 uvicorn[standard]==0.58.0

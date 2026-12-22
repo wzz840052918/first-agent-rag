@@ -1,4 +1,5 @@
 {
+  "mode": "hybrid",
   "rows": [
     {
       "question": "LangChain中的短期记忆由什么组成",
@@ -7,9 +8,9 @@
       "hit_rank": 1,
       "top_sources": [
         "LangChain.md#123",
-        "LangChain.md#10",
         "LangChain.md#127",
-        "LangChain.md#58"
+        "LangChain.md#10",
+        "LangChain.md#9"
       ]
     },
     {
@@ -20,20 +21,20 @@
       "top_sources": [
         "LangChain.md#123",
         "LangChain.md#124",
-        "LangChain.md#128",
-        "LangChain.md#10"
+        "LangChain.md#127",
+        "LangChain.md#128"
       ]
     },
     {
       "question": "Semantic、Episodic、Procedural三类记忆分别存什么",
       "should_answer": true,
-      "top1": 0.559,
+      "top1": 0.558,
       "hit_rank": 1,
       "top_sources": [
         "LangChain.md#123",
         "LangChain.md#129",
-        "LangChain.md#124",
-        "LangChain.md#2"
+        "LangChain.md#2",
+        "LangChain.md#124"
       ]
     },
     {
@@ -43,9 +44,9 @@
       "hit_rank": 1,
       "top_sources": [
         "LangChain.md#10",
-        "LangChain.md#123",
+        "LangChain.md#58",
         "LangChain.md#7",
-        "LangChain.md#58"
+        "LangChain.md#127"
       ]
     },
     {
@@ -68,8 +69,8 @@
       "top_sources": [
         "LangChain.md#124",
         "LangChain.md#123",
-        "LangChain.md#128",
-        "LangChain.md#129"
+        "LangChain.md#129",
+        "LangChain.md#76"
       ]
     },
     {
@@ -81,55 +82,55 @@
         "LangChain.md#144",
         "LangChain.md#145",
         "LangChain.md#143",
-        "LangChain.md#82"
+        "LangChain.md#123"
       ]
     },
     {
       "question": "长期记忆在中间件中怎么访问",
       "should_answer": true,
-      "top1": 0.746,
+      "top1": 0.747,
       "hit_rank": 1,
       "top_sources": [
         "LangChain.md#128",
         "LangChain.md#123",
-        "LangChain.md#76",
+        "LangChain.md#127",
         "LangChain.md#124"
       ]
     },
     {
       "question": "同一个会话里的对话历史靠什么保存",
       "should_answer": true,
-      "top1": 0.575,
+      "top1": 0.574,
       "hit_rank": 1,
       "top_sources": [
         "LangChain.md#1",
-        "LangChain.md#2",
         "LangChain.md#129",
-        "LangChain.md#58"
+        "LangChain.md#55",
+        "LangChain.md#12"
       ]
     },
     {
       "question": "跨会话的用户偏好应该放在哪类记忆里",
       "should_answer": true,
-      "top1": 0.593,
+      "top1": 0.592,
       "hit_rank": 2,
       "top_sources": [
         "LangChain.md#129",
         "LangChain.md#123",
-        "LangChain.md#2",
-        "LangChain.md#1"
+        "LangChain.md#10",
+        "LangChain.md#12"
       ]
     },
     {
       "question": "现在Steam上促销的游戏有哪些",
       "should_answer": false,
-      "top1": 0.442,
+      "top1": 0.443,
       "hit_rank": null,
       "top_sources": [
-        "LangChain.md#53",
-        "LangChain.md#37",
+        "LangChain.md#143",
         "LangChain.md#144",
-        "LangChain.md#52"
+        "LangChain.md#122",
+        "LangChain.md#53"
       ]
     },
     {
@@ -139,9 +140,9 @@
       "hit_rank": null,
       "top_sources": [
         "LangChain.md#109",
+        "LangChain.md#66",
         "LangChain.md#36",
-        "LangChain.md#38",
-        "LangChain.md#39"
+        "LangChain.md#67"
       ]
     },
     {
@@ -151,69 +152,111 @@
       "hit_rank": null,
       "top_sources": [
         "LangChain.md#21",
-        "LangChain.md#89",
         "LangChain.md#25",
-        "LangChain.md#24"
+        "LangChain.md#23",
+        "LangChain.md#20"
       ]
     },
     {
       "question": "今年世界杯的冠军是谁",
       "should_answer": false,
-      "top1": 0.419,
+      "top1": 0.368,
       "hit_rank": null,
       "top_sources": [
-        "LangChain.md#109",
-        "LangChain.md#75",
         "LangChain.md#62",
-        "LangChain.md#36"
+        "LangChain.md#61",
+        "LangChain.md#16",
+        "LangChain.md#44"
+      ]
+    },
+    {
+      "question": "namespace_prefix参数是干什么的",
+      "should_answer": true,
+      "top1": 0.606,
+      "hit_rank": 1,
+      "top_sources": [
+        "LangChain.md#127",
+        "LangChain.md#125",
+        "LangChain.md#126",
+        "LangChain.md#7"
+      ]
+    },
+    {
+      "question": "InmemoryStore和InMemorySaver有什么区别",
+      "should_answer": true,
+      "top1": 0.577,
+      "hit_rank": 1,
+      "top_sources": [
+        "LangChain.md#124",
+        "LangChain.md#123",
+        "LangChain.md#64",
+        "LangChain.md#80"
+      ]
+    },
+    {
+      "question": "模型推理参数有什么？分别控制什么？",
+      "should_answer": true,
+      "top1": 0.636,
+      "hit_rank": 1,
+      "top_sources": [
+        "LangChain.md#5",
+        "LangChain.md#4",
+        "LangChain.md#6",
+        "LangChain.md#57"
       ]
     }
   ],
   "metrics": {
     "hit_at_4": 1.0,
-    "mrr": 0.95,
+    "mrr": 0.962,
     "sweep": [
       {
         "threshold": 0.35,
-        "in_kept": "10/10",
+        "in_kept": "13/13",
         "out_rejected": "0/4",
-        "decision_accuracy": 0.714
+        "decision_accuracy": 0.765
       },
       {
         "threshold": 0.4,
-        "in_kept": "10/10",
-        "out_rejected": "0/4",
-        "decision_accuracy": 0.714
+        "in_kept": "13/13",
+        "out_rejected": "1/4",
+        "decision_accuracy": 0.824
       },
       {
         "threshold": 0.45,
-        "in_kept": "10/10",
+        "in_kept": "13/13",
         "out_rejected": "3/4",
-        "decision_accuracy": 0.929
+        "decision_accuracy": 0.941
       },
       {
         "threshold": 0.5,
-        "in_kept": "10/10",
+        "in_kept": "13/13",
         "out_rejected": "3/4",
-        "decision_accuracy": 0.929
+        "decision_accuracy": 0.941
       },
       {
         "threshold": 0.54,
-        "in_kept": "10/10",
+        "in_kept": "13/13",
+        "out_rejected": "4/4",
+        "decision_accuracy": 1.0
+      },
+      {
+        "threshold": 0.55,
+        "in_kept": "13/13",
         "out_rejected": "4/4",
         "decision_accuracy": 1.0
       },
       {
         "threshold": 0.6,
-        "in_kept": "7/10",
+        "in_kept": "9/13",
         "out_rejected": "4/4",
-        "decision_accuracy": 0.786
+        "decision_accuracy": 0.765
       },
       {
         "threshold": 0.65,
-        "in_kept": "6/10",
+        "in_kept": "6/13",
         "out_rejected": "4/4",
-        "decision_accuracy": 0.714
+        "decision_accuracy": 0.588
       }
     ]
   }

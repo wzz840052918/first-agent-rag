@@ -12,3 +12,6 @@
 {"question": "怎么做红烧肉", "should_answer": false, "expected_keywords": []}
 {"question": "明天郑州的天气怎么样", "should_answer": false, "expected_keywords": []}
 {"question": "今年世界杯的冠军是谁", "should_answer": false, "expected_keywords": []}
+{"question": "namespace_prefix参数是干什么的", "should_answer": true, "expected_keywords": ["命名空间"]}
+{"question": "InmemoryStore和InMemorySaver有什么区别", "should_answer": true, "expected_keywords": ["内存中的长期记忆"]}
+{"question": "模型推理参数有什么？分别控制什么？", "should_answer": true, "expected_keywords": ["说明"]}

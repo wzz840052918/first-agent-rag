@@ -59,16 +59,44 @@ streamlit run frontend/app.py               # 终端 2：前端
 ## 项目结构
 
 ```
-app/
-  agent/        # 手写 ReAct 与 LangGraph Agent
-  api/          # FastAPI 后端
-  core/         # 模型与 Milvus 客户端工厂
-  retrieval/    # 混合检索（BM25 + RRF）
-  scripts/      # 入库、评估等脚本
-frontend/       # Streamlit 前端
-eval/           # 评估集与结果
-Dockerfile
-docker-compose.yml
+first-agent-rag/
+├── app/
+│   ├── __init__.py
+│   ├── agent/                  # Agent 实现
+│   │   ├── __init__.py
+│   │   ├── react_agent.py      # 手写 ReAct 循环、工具定义与系统提示词
+│   │   └── graph_agent.py      # LangGraph 状态图 Agent（工具路由、历史裁剪、会话持久化）
+│   ├── api/                    # FastAPI 后端
+│   │   ├── __init__.py
+│   │   └── main.py             # 接口：/health、/chat、/upload；SQLite Checkpointer
+│   ├── core/                   # 核心配置与客户端
+│   │   ├── __init__.py
+│   │   ├── config.py           # 读取 .env，封装 Settings
+│   │   ├── models.py           # LLM 与 Embedding 模型工厂
+│   │   └── milvus_client.py    # Milvus 客户端，自动初始化数据库和集合
+│   ├── scripts/                # 命令行脚本
+│   │   ├── __init__.py
+│   │   ├── ingest.py           # 文档切分、向量化、幂等入库
+│   │   ├── ask.py              # 检索问答 CLI（阈值过滤、出处标注、拒答）
+│   │   ├── create_collection.py# 重建 knowledge_base 集合
+│   │   ├── inventory.py        # 统计集合中各来源的文本块数量
+│   │   ├── eval_retrieval.py   # 检索评估：Hit@4、MRR、阈值扫描
+│   │   └── smoke_test.py       # 配置、LLM、Embedding 冒烟测试
+│   ├── eval/                   # 检索评估
+│   │   ├── __init__.py
+│   │   ├── hybrid.py           # 混合检索：向量 + BM25 + RRF
+│   │   ├── eval_set.jsonl      # 评估题集
+│   │   └── results.json        # 评估结果明细
+│   └── frontend/               # Streamlit 前端
+│       ├── __init__.py
+│       └── app.py              # 聊天界面、会话切换、文档上传
+├── .env.example                # 环境变量模板
+├── .gitignore
+├── .dockerignore
+├── Dockerfile                  # 前后端共用镜像
+├── docker-compose.yml          # api 与 frontend 服务编排
+├── requirements.txt            # Python 依赖（精确版本）
+└── README.md
 ```
 
 ## 安全说明

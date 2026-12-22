@@ -1,10 +1,10 @@
-import os
 import re
 
 from langchain_core.messages import SystemMessage, HumanMessage, ToolMessage
 from langchain_core.tools import tool
 from app.core.milvus_client import get_milvus_client
 
+from app.core.config import settings
 from app.core.models import get_llm, get_embeddings
 
 collection_name = 'knowledge_base'
@@ -25,7 +25,7 @@ def knowledge_search(query: str) -> str:
     )[0]
     parts = []
     for hit in hits:
-        if hit["distance"] < 0.5:
+        if hit["distance"] < settings.milvus_threshold:
             continue
         e = hit["entity"]
         parts.append(f"[{e['source']} 块{e['chunk_index']} 相似度{hit['distance']:.3f}]\n{e['text']}")

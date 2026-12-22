@@ -10,7 +10,7 @@ from app.agent.graph_agent import build_graph
 from app.core.config import settings
 from app.core.models import get_embeddings
 from app.scripts.ingest import split_document
-
+from app.core.milvus_client import get_milvus_client
 app = FastAPI(title='我的Agent')
 
 # 持久化记忆
@@ -45,8 +45,7 @@ async def upload(file: UploadFile):
     text = (await file.read()).decode("utf-8")
     chunks = split_document(text)
     vectors = get_embeddings().embed_documents(chunks)
-    client = MilvusClient(uri=settings.milvus_url)
-    client.use_database('knowledge_base')
+    client = get_milvus_client()
     client.delete(collection_name='knowledge_base', filter=f'source == "{file.filename}"')
     data = [
         {'text': chunk, 'vector': vector, 'source': file.filename, 'chunk_index': i}

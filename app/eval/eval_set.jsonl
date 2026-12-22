@@ -1,0 +1,14 @@
+{"question": "LangChain中的短期记忆由什么组成", "should_answer": true, "expected_keywords": ["Checkpointer", "Thread ID"]}
+{"question": "LangChain长期记忆的存储架构是什么", "should_answer": true, "expected_keywords": ["namespace", "store"]}
+{"question": "Semantic、Episodic、Procedural三类记忆分别存什么", "should_answer": true, "expected_keywords": ["Semantic", "Episodic", "Procedural"]}
+{"question": "LangChain的消息对象包含哪些字段", "should_answer": true, "expected_keywords": ["Role", "Content"]}
+{"question": "stream的updates和values模式有什么区别", "should_answer": true, "expected_keywords": ["updates", "values"]}
+{"question": "InMemoryStore适合什么场景", "should_answer": true, "expected_keywords": ["InMemoryStore"]}
+{"question": "Milvus是什么类型的数据库", "should_answer": true, "expected_keywords": ["向量搜索", "向量数据库"]}
+{"question": "长期记忆在中间件中怎么访问", "should_answer": true, "expected_keywords": ["runtime.store"]}
+{"question": "同一个会话里的对话历史靠什么保存", "should_answer": true, "expected_keywords": ["Checkpointer", "messages"]}
+{"question": "跨会话的用户偏好应该放在哪类记忆里", "should_answer": true, "expected_keywords": ["Semantic", "长期记忆"]}
+{"question": "现在Steam上促销的游戏有哪些", "should_answer": false, "expected_keywords": []}
+{"question": "怎么做红烧肉", "should_answer": false, "expected_keywords": []}
+{"question": "明天郑州的天气怎么样", "should_answer": false, "expected_keywords": []}
+{"question": "今年世界杯的冠军是谁", "should_answer": false, "expected_keywords": []}

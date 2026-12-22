@@ -25,6 +25,7 @@ class Settings:
     milvus_url: str
     milvus_token: str
     milvus_db: str
+    milvus_threshold: float
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -38,6 +39,7 @@ class Settings:
         milvus_url = _get("MILVUS_URI")
         milvus_token = _get("MILVUS_TOKEN")
         milvus_db = _get("MILVUS_DB", "milvus_db")
+        milvus_threshold = float(_get("MILVUS_THRESHOLD", "0.54"))
         return cls(
             llm_api_key=llm_key,
             llm_base_url=llm_base_url,
@@ -48,7 +50,8 @@ class Settings:
             embedding_dim=embedding_dim,
             milvus_url=milvus_url,
             milvus_token=milvus_token,
-            milvus_db=milvus_db
+            milvus_db=milvus_db,
+            milvus_threshold=milvus_threshold
         )
 
     def missing(self):

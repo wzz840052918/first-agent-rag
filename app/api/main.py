@@ -1,20 +1,20 @@
+import os
 import sqlite3
 
 from fastapi import FastAPI, UploadFile
 from langchain_core.messages import HumanMessage
 from langgraph.checkpoint.sqlite import SqliteSaver
 from pydantic import BaseModel
-from pymilvus import MilvusClient
 
 from app.agent.graph_agent import build_graph
-from app.core.config import settings
 from app.core.models import get_embeddings
 from app.scripts.ingest import split_document
 from app.core.milvus_client import get_milvus_client
 app = FastAPI(title='我的Agent')
 
 # 持久化记忆
-_conn = sqlite3.connect("checkpoints.db", check_same_thread=False)
+db_path = os.getenv("CHECKPOINT_DB", "checkpoints.db")
+_conn = sqlite3.connect(db_path, check_same_thread=False)
 _saver = SqliteSaver(_conn)
 _saver.setup()
 

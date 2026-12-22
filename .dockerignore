@@ -1,0 +1,9 @@
+.venv
+__pycache__
+*.pyc
+.env
+.git
+eval/results.json
+checkpoints.db
+*.md
+!README.md

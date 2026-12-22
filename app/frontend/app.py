@@ -1,7 +1,7 @@
 import requests
 import streamlit as st
-
-API = "http://127.0.0.1:8000"
+import os
+API_BASE = os.getenv("API_BASE", "http://127.0.0.1:8000")
 
 st.set_page_config(page_title="问答助手", page_icon="🤖")
 st.title("🤖 企业知识库问答 Agent")

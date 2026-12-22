@@ -1,0 +1,31 @@
+# 企业知识库智能问答 Agent - Docker Compose
+# 用法：docker compose up -d --build
+# 前端 http://localhost:8501  后端 http://localhost:8000/docs
+services:
+  api:
+    build: .
+    container_name: kb-agent-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - CHECKPOINT_DB=/app/data-volume/checkpoints.db
+    volumes:
+      - kb-data:/app/data-volume
+    restart: unless-stopped
+
+  frontend:
+    build: .
+    container_name: kb-agent-frontend
+    command: ["streamlit", "run", "frontend/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE=http://api:8000
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  kb-data:
